@@ -3,363 +3,419 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Konda Reddy Balaji Reddy – Generative AI Engineer</title>
-<meta name="description" content="Generative AI Engineer building LLM platforms, RAG, MCP tool calling and LLM evaluation for enterprise GenAI.">
+<title>Konda Reddy Balaji Reddy – AI/ML Engineer (Generative AI)</title>
+<meta name="description" content="AI/ML Engineer building production GenAI: RAG pipelines, agentic tool calling (MCP), LLM evaluation and multi-cloud LLM platforms for enterprise clients like Jio and AU Small Finance Bank.">
+<meta property="og:title" content="Konda Reddy Balaji Reddy – AI/ML Engineer (Generative AI)">
+<meta property="og:description" content="Production GenAI: RAG, agentic AI, LLM evaluation and multi-cloud LLM platforms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blaze0198.github.io">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%236d7cff'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>BR</text></svg>">
 <style>
 :root{
-  --bg:#0b0d12;--bg2:#11141b;--card:#151922;--line:#232a36;
-  --text:#e7eaf0;--muted:#9aa3b2;--accent:#7c9cff;--accent2:#5fd3b3;--warm:#f2b46b;
+  --bg:#07080d;--bg2:#0e1018;--card:#11141d;--card2:#151927;--line:#222838;
+  --text:#eef0f6;--muted:#97a0b3;--accent:#7b8cff;--accent2:#43d6b0;--warm:#f5b85f;--pink:#e07bff;
+  --glow:rgba(123,140,255,.18);
 }
-@media (prefers-color-scheme: light){
-  :root{--bg:#fafbfc;--bg2:#f1f3f7;--card:#ffffff;--line:#e2e6ee;--text:#151922;--muted:#5b6577;--accent:#3d5fd9;--accent2:#14916f;--warm:#b8711f;}
+html.light{
+  --bg:#f8f9fc;--bg2:#eef1f7;--card:#ffffff;--card2:#f6f7fb;--line:#e1e5ee;
+  --text:#121520;--muted:#5a6479;--accent:#4256e0;--accent2:#0f9a76;--warm:#b86e12;--pink:#a43cc7;
+  --glow:rgba(66,86,224,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+::selection{background:var(--accent);color:#fff}
+
+/* background glow */
+.bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 400px at 12% 8%,var(--glow),transparent 70%),
+    radial-gradient(500px 380px at 88% 18%,rgba(67,214,176,.10),transparent 70%),
+    radial-gradient(700px 500px at 50% 110%,rgba(224,123,255,.08),transparent 70%)}
+.grid-bg{position:absolute;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-nav .logo{font-weight:700;letter-spacing:.3px;color:var(--text)}
-nav .links a{color:var(--muted);margin-left:22px;font-size:14px}
-nav .links a:hover{color:var(--text);text-decoration:none}
-@media(max-width:700px){nav .links{display:none}}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;font-style:normal;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--pink))}
+.links{display:flex;align-items:center;gap:22px}
+.links a{color:var(--muted);font-size:14px;transition:color .2s}
+.links a:hover{color:var(--text)}
+.toggle{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:15px}
+@media(max-width:760px){.links a{display:none}}
 
 /* hero */
-.hero{padding:88px 0 56px}
-.eyebrow{color:var(--accent2);font-weight:600;font-size:14px;letter-spacing:1.2px;text-transform:uppercase}
-.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:12px 0 16px;letter-spacing:-.5px}
-.hero h1 span{color:var(--accent)}
-.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:720px}
-.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.hero{position:relative;padding:96px 0 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--accent2);background:color-mix(in srgb,var(--accent2) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent2) 35%,transparent)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent2) 70%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(38px,6.4vw,68px);line-height:1.05;margin:22px 0 18px;letter-spacing:-1.5px;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--accent),var(--pink) 50%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:760px}
+.lead b{color:var(--text);font-weight:600}
+.typed{color:var(--text);font-weight:600;border-right:2px solid var(--accent);padding-right:3px}
+.cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--pink));border:0;color:#fff;box-shadow:0 8px 28px -8px var(--accent)}
+.btn.primary:hover{box-shadow:0 12px 34px -8px var(--accent)}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
-.stat b{display:block;font-size:28px;line-height:1.1;color:var(--text)}
-.stat span{color:var(--muted);font-size:13px}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:60px}
+.stat{background:color-mix(in srgb,var(--card) 85%,transparent);border:1px solid var(--line);border-radius:16px;padding:20px 16px;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.stat b{display:block;font-size:32px;line-height:1.1;font-weight:800;background:linear-gradient(135deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:6px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* clients strip */
+.clients{display:flex;align-items:center;justify-content:center;gap:14px 34px;flex-wrap:wrap;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.clients small{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:1.4px}
+.clients span{font-weight:700;font-size:17px;color:var(--text);opacity:.85}
+.clients em{font-style:normal;color:var(--line)}
 
 /* sections */
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-size:28px;margin-bottom:8px;letter-spacing:-.3px}
-.sub{color:var(--muted);margin-bottom:32px;max-width:720px}
+section{padding:84px 0}
+.kicker{color:var(--accent2);font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,38px);margin:8px 0 10px;letter-spacing:-.8px;font-weight:800}
+.sub{color:var(--muted);margin-bottom:38px;max-width:720px}
 
 /* about */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
-.about p{margin-bottom:14px}
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:start}
+.about p{margin-bottom:14px;color:var(--muted)}
+.about p b{color:var(--text)}
 .pillars{display:grid;gap:12px}
-.pillar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pillar{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .2s,transform .2s}
+.pillar:hover{border-color:var(--accent);transform:translateX(4px)}
+.pillar .ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .pillar b{display:block}
 .pillar span{color:var(--muted);font-size:14px}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
 
 /* case studies */
-.case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:24px}
+.case{position:relative;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:22px;padding:32px;margin-bottom:26px;overflow:hidden;transition:border-color .3s,transform .3s}
+.case:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink),var(--accent2));opacity:.8}
+.case:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-3px)}
 .case .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.case h3{font-size:22px}
-.case .role{color:var(--accent2);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
-.case .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
-.case h4{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
-.case ul{padding-left:18px}
-.case li{margin-bottom:6px}
-.case .problem{color:var(--muted)}
-@media(max-width:820px){.case .grid{grid-template-columns:1fr}}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.case .num{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:1px}
+.case h3{font-size:24px;letter-spacing:-.3px;margin-top:2px}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:5px 11px;border-radius:999px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.case .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;margin-top:22px}
+.case h4{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px}
+.case ul{list-style:none}
+.case li{position:relative;padding-left:22px;margin-bottom:9px}
+.case li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent2);transform:rotate(45deg)}
+.case li b{color:var(--text)}
+.problem{color:var(--muted)}
+@media(max-width:860px){.case .grid{grid-template-columns:1fr}.case{padding:24px}}
 
-/* flow diagram */
-.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding:16px;border-radius:12px;background:var(--bg2);border:1px dashed var(--line)}
-.node{padding:8px 12px;border-radius:8px;font-size:13.5px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding:16px;border-radius:14px;background:var(--bg2);border:1px dashed var(--line)}
+.node{padding:8px 13px;border-radius:9px;font-size:13.5px;font-weight:600;background:var(--card);border:1px solid var(--line)}
 .node.a{border-color:var(--accent);color:var(--accent)}
 .node.g{border-color:var(--accent2);color:var(--accent2)}
 .node.w{border-color:var(--warm);color:var(--warm)}
+.node.p{border-color:var(--pink);color:var(--pink)}
 .arrow{color:var(--muted);font-size:18px}
-.metric{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
-.metric div b{font-size:22px;display:block}
-.metric div span{font-size:13px;color:var(--muted)}
+.metric{display:flex;gap:30px;flex-wrap:wrap;margin-top:20px}
+.metric b{font-size:26px;display:block;font-weight:800;color:var(--text)}
+.metric span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted);transition:color .2s,border-color .2s}
+.tag:hover{color:var(--text);border-color:var(--accent)}
 
-/* more work */
+/* cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card .ic{font-size:22px;margin-bottom:10px}
 .card h3{font-size:17px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:14.5px}
-@media(max-width:820px){.cards{grid-template-columns:1fr}}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
 
-/* experience timeline */
-.job{display:grid;grid-template-columns:200px 1fr;gap:24px}
-.job .when{color:var(--muted);font-size:14px}
-.job h3{font-size:19px}
-.job .co{color:var(--accent2);font-size:14.5px;margin-bottom:10px}
-.job ul{padding-left:18px}
-.job li{margin-bottom:6px}
-@media(max-width:700px){.job{grid-template-columns:1fr;gap:4px}}
+/* timeline */
+.timeline{position:relative;padding-left:28px;border-left:2px solid var(--line)}
+.tl{position:relative;margin-bottom:34px}
+.tl:before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl .when{color:var(--muted);font-size:14px}
+.tl h3{font-size:20px}
+.tl .co{color:var(--accent2);font-size:14.5px;margin-bottom:10px;font-weight:600}
+.tl ul{padding-left:18px;color:var(--muted)}
+.tl li{margin-bottom:6px}
+.tl li b{color:var(--text)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.skill h3{font-size:15px;margin-bottom:10px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s}
+.skill:hover{border-color:var(--accent)}
+.skill h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .skill .tags{margin-top:0}
-@media(max-width:700px){.skills{grid-template-columns:1fr}}
+@media(max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.skills{grid-template-columns:1fr}}
 
 /* award + pubs */
-.award{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,color-mix(in srgb,var(--warm) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--warm) 45%,var(--line));border-radius:16px;padding:22px}
-.award .icon{font-size:34px;line-height:1}
-.award h3{font-size:19px}
-.award .meta{color:var(--warm);font-size:14px;font-weight:600;margin-bottom:6px}
-.pub{padding:16px 0;border-bottom:1px solid var(--line)}
-.pub:last-child{border-bottom:0}
-.pub h3{font-size:16.5px}
-.pub .meta{color:var(--muted);font-size:14px}
-.pub p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.award{display:flex;gap:20px;align-items:flex-start;background:linear-gradient(135deg,color-mix(in srgb,var(--warm) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--warm) 45%,var(--line));border-radius:20px;padding:26px}
+.award .icon{font-size:40px;line-height:1}
+.award h3{font-size:21px}
+.award .meta{color:var(--warm);font-size:14px;font-weight:700;margin-bottom:6px}
+.award p{color:var(--muted)}
+.pubs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.pub{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s}
+.pub:hover{border-color:var(--accent)}
+.pub .meta{color:var(--accent2);font-size:13px;font-weight:700;margin-bottom:6px}
+.pub h3{font-size:16px;line-height:1.35}
+.pub h3 a{color:var(--text)}
+.pub h3 a:hover{color:var(--accent)}
+.pub p{font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.pubs{grid-template-columns:1fr}}
 
 /* contact */
-.contact{text-align:center}
-.contact p{color:var(--muted);margin:8px auto 26px;max-width:560px}
-.contact .cta{justify-content:center}
-footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.contact-box{text-align:center;border:1px solid var(--line);border-radius:26px;padding:56px 24px;background:radial-gradient(500px 220px at 50% 0%,var(--glow),transparent 70%),var(--card)}
+.contact-box p{color:var(--muted);margin:10px auto 28px;max-width:580px}
+.contact-box .cta{justify-content:center}
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
+<script>
+document.documentElement.classList.add('js');
+(function(){var t=localStorage.getItem('theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light');})();
+</script>
 </head>
 <body>
+<div class="bg-glow"></div>
 
 <nav><div class="wrap">
-  <a class="logo" href="#top">Balaji Reddy</a>
+  <a class="logo" href="#top"><i>BR</i>Balaji Reddy</a>
   <div class="links">
     <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
+    <button class="toggle" id="toggle" aria-label="Toggle light/dark theme">🌓</button>
   </div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="eyebrow">Generative AI Engineer · Chennai, India</div>
-  <h1>Konda Reddy Balaji Reddy<br><span>I make GenAI reliable in production.</span></h1>
-  <p class="lead">2+ years building an enterprise GenAI platform for banks and insurers. I build LLM evaluation, RAG retrieval, MCP tool calling for agents, and the multi-cloud LLM infrastructure behind them.</p>
+<header class="hero" id="top"><div class="grid-bg"></div><div class="wrap">
+  <span class="pill"><span class="dot"></span>Open to AI/ML &amp; Generative AI Engineer roles</span>
+  <h1>Konda Reddy Balaji Reddy<br><span class="grad">I take GenAI from prototype to production.</span></h1>
+  <p class="lead">AI/ML Engineer with 2+ years at <b>IntellectAI</b>, shipping enterprise GenAI for clients like <b>Jio</b> and <b>AU Small Finance Bank</b>. I build <span class="typed" id="typed">RAG pipelines</span></p>
   <div class="cta">
-    <a class="btn primary" href="#work">See my work</a>
-    <a class="btn" href="Konda_Reddy_Balaji_Reddy_Resume.pdf" target="_blank">Download résumé</a>
-    <a class="btn" href="https://linkedin.com/in/konda-reddy-balaji-reddy-b24835240" target="_blank">LinkedIn</a>
+    <a class="btn primary" href="#work">See my work →</a>
+    <a class="btn" href="Konda_Reddy_Balaji_Reddy_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    <a class="btn" href="https://linkedin.com/in/konda-reddy-balaji-reddy-b24835240" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Blaze0198" target="_blank" rel="noopener">GitHub</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>~100</b><span>tenants served by the LLM platform</span></div>
-    <div class="stat"><b>479</b><span>models onboarded with zero accidental deletions</span></div>
-    <div class="stat"><b>14</b><span>GenAI features covered by my evaluation SDK</span></div>
-    <div class="stat"><b>600</b><span>RAG evaluation cases (groundedness + relevance)</span></div>
-    <div class="stat"><b>2</b><span>IEEE publications</span></div>
+    <div class="stat"><b data-count="100" data-prefix="~">~100</b><span>tenants served by the LLM platform</span></div>
+    <div class="stat"><b data-count="479">479</b><span>models onboarded, zero accidental deletions</span></div>
+    <div class="stat"><b data-count="14">14</b><span>GenAI features covered by my evaluation loop</span></div>
+    <div class="stat"><b data-count="600">600</b><span>RAG evaluation cases (groundedness + relevance)</span></div>
+    <div class="stat"><b data-count="2">2</b><span>IEEE publications</span></div>
   </div>
 </div></header>
 
-<section id="about"><div class="wrap">
-  <h2>About</h2>
+<div class="clients"><small>Delivered for</small><span>Jio</span><em>•</em><span>AU Small Finance Bank</span><em>•</em><span>~100 enterprise tenants</span><em>•</em><span>Azure + AWS</span></div>
+
+<section id="about"><div class="wrap reveal">
+  <div class="kicker">About</div>
+  <h2>Making AI systems dependable</h2>
   <div class="about">
     <div>
-      <p>I'm a Generative AI Engineer at <b>Intellect Design Arena (IntellectAI)</b>, working on <b>Purple Fabric</b>, an enterprise GenAI platform used by banks and insurers.</p>
-      <p>Calling an LLM is easy. Making AI systems dependable is the hard part: knowing whether a new model is actually better, retrieving the right context, keeping cost visible, and running safely for many customers on more than one cloud. That's the work I focus on.</p>
+      <p>I'm a Generative AI Engineer at <b>Intellect Design Arena (IntellectAI)</b>, working on <b>Purple Fabric</b>, an enterprise GenAI platform running for clients such as <b>Jio</b> and <b>AU Small Finance Bank</b>.</p>
+      <p>Calling an LLM is easy. The hard part is making it dependable: proving a new model is actually better, retrieving the right context, keeping a human in charge of risky decisions, keeping cost visible, and running safely inside a client's own restricted cloud. That's the work I focus on.</p>
       <p>I studied Artificial Intelligence Engineering at Amrita Vishwa Vidyapeetham and published two IEEE papers. In 2025 I received the <b>Zero Defect Award</b> for my work on Model Hub and GenAI Tools.</p>
     </div>
     <div class="pillars">
-      <div class="pillar"><b>Build GenAI systems</b><span>RAG retrieval, rerankers, agent tool calling (MCP), LLM evaluation</span></div>
-      <div class="pillar"><b>Run them reliably</b><span>Model governance and routing, cost metering, latency tracing, multi-cloud secrets</span></div>
-      <div class="pillar"><b>Ship with AI-driven development</b><span>Claude Code + the AIDLC framework in daily delivery</span></div>
+      <div class="pillar"><div class="ic">🧠</div><div><b>Build GenAI systems</b><span>RAG with rerankers, agent tool calling (MCP), multi-LLM orchestration</span></div></div>
+      <div class="pillar"><div class="ic">📏</div><div><b>Prove they work</b><span>LLM-as-a-Judge, golden datasets, 95% confidence intervals, human-in-the-loop</span></div></div>
+      <div class="pillar"><div class="ic">🚀</div><div><b>Run them in production</b><span>Docker, Kubernetes, Helm, Jenkins; cost metering and latency tracing</span></div></div>
     </div>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <h2>Featured work</h2>
-  <p class="sub">Selected production work from Purple Fabric. Each case shows the problem, what I built and the outcome.</p>
+  <div class="reveal">
+    <div class="kicker">Featured work</div>
+    <h2>Production work, not demos</h2>
+    <p class="sub">Selected work from Purple Fabric. Each case shows the problem, what I built and the outcome.</p>
+  </div>
 
-  <!-- Case 1 -->
-  <article class="case">
-    <div class="head">
-      <div><div class="role">Owner</div><h3>LLM &amp; RAG Evaluation Framework</h3></div>
-    </div>
+  <article class="case reveal">
+    <div class="head"><div><div class="num">01</div><h3>RAG &amp; Agentic AI – GenAI Tools SDK</h3></div><span class="badge">Co-author</span></div>
     <div class="grid">
-      <div>
-        <h4>The problem</h4>
-        <p class="problem">New LLMs ship constantly, and old ones get retired. Switching a production GenAI feature to a new model without proof risks quality drops and hallucinations for every customer using that feature.</p>
-      </div>
-      <div>
-        <h4>What I built</h4>
-        <ul>
-          <li>An SDK that replays each feature's <b>real production prompt</b> on candidate models and scores the outputs with <b>LLM-as-a-Judge</b></li>
-          <li>Ranks models with <b>95% confidence intervals</b>, not single scores</li>
-          <li><b>300-case groundedness</b> and <b>300-case relevance</b> datasets (0–5 rubric) to test that judges catch hallucinated answers</li>
-          <li>A watch loop that flags new or retiring models and recommends keeping or replacing each one, with human approval</li>
-        </ul>
-      </div>
+      <div><h4>The problem</h4><p class="problem">Agents need to call tools safely and at scale: with the right credentials, without blocking, and with visibility into what each run costs. And RAG answers are only as good as the chunks retrieved.</p></div>
+      <div><h4>What I built</h4><ul>
+        <li>Automated the <b>RAG flow</b> in Model Hub and onboarded a <b>tenant-specific AWS SageMaker reranker</b> for AU Small Finance Bank into the LangChain retrieval chain, so only the most relevant chunks reach the LLM</li>
+        <li><b>MCP tool calling</b> over JSON-RPC 2.0 with credentials injected from AWS Secrets Manager / Azure Key Vault</li>
+        <li><b>V2 tool APIs</b> with routing and <b>queue-based async execution</b> on AWS SQS, Redis and Lambda, with per-run time, memory and cost metrics</li>
+        <li>Co-authored the SDK with test suites, built using <b>Claude Code</b></li>
+      </ul></div>
     </div>
-    <div class="flow">
-      <span class="node">Production prompt</span><span class="arrow">→</span>
-      <span class="node a">Candidate models</span><span class="arrow">→</span>
-      <span class="node g">LLM-as-a-Judge</span><span class="arrow">→</span>
-      <span class="node">95% CI ranking</span><span class="arrow">→</span>
-      <span class="node w">Keep / replace + human approval</span>
-    </div>
-    <div class="metric">
-      <div><b>14</b><span>GenAI features covered, incl. RAG tool &amp; RAG judges</span></div>
-      <div><b>16</b><span>models certified for toxicity</span></div>
-      <div><b>600</b><span>RAG evaluation cases</span></div>
-    </div>
-    <div class="tags"><span class="tag">Python</span><span class="tag">LLM-as-a-Judge</span><span class="tag">RAG Evaluation</span><span class="tag">Hallucination Detection</span><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span><span class="tag">MongoDB</span></div>
+    <div class="flow"><span class="node a">Agent</span><span class="arrow">→</span><span class="node">Tools SDK</span><span class="arrow">→</span><span class="node g">MCP Gateway</span><span class="arrow">|</span><span class="node">SQS + Redis</span><span class="arrow">→</span><span class="node w">Lambda + metrics</span></div>
+    <div class="flow"><span class="node a">Query</span><span class="arrow">→</span><span class="node">Semantic retrieval</span><span class="arrow">→</span><span class="node p">SageMaker reranker</span><span class="arrow">→</span><span class="node g">Top chunks</span><span class="arrow">→</span><span class="node w">LLM answer</span></div>
+    <div class="tags"><span class="tag">RAG</span><span class="tag">Rerankers</span><span class="tag">LangChain</span><span class="tag">MCP</span><span class="tag">Tool Calling</span><span class="tag">asyncio</span><span class="tag">AWS SageMaker</span><span class="tag">Lambda</span><span class="tag">SQS</span><span class="tag">Redis</span></div>
   </article>
 
-  <!-- Case 2 -->
-  <article class="case">
-    <div class="head">
-      <div><div class="role">Contributor</div><h3>Agentic Tool Calling (MCP) &amp; RAG Retrieval</h3></div>
-    </div>
+  <article class="case reveal">
+    <div class="head"><div><div class="num">02</div><h3>LLM Evaluation &amp; Monitoring Framework</h3></div><span class="badge">Owner</span></div>
     <div class="grid">
-      <div>
-        <h4>The problem</h4>
-        <p class="problem">Agents need to call tools safely and at scale: with the right credentials, without blocking, and with visibility into what each tool run costs. RAG answers are only as good as the chunks retrieved.</p>
-      </div>
-      <div>
-        <h4>What I built</h4>
-        <ul>
-          <li><b>MCP support</b> in the GenAI Tools SDK, so agents call tools on the MCP Gateway over <b>JSON-RPC 2.0</b> with credentials from the vault</li>
-          <li><b>V2 tool APIs</b> (save, test, clone), <b>routing support</b> and <b>queue-based async execution</b> on AWS SQS + Redis</li>
-          <li>Tools run in <b>AWS Lambda</b> with per-run time, memory and cost metrics</li>
-          <li>An <b>AWS SageMaker reranker</b> in the LangChain RAG chain that re-scores chunks before generation, plus <b>OpenRouter</b> and <b>LiteLLM</b> for self-hosted vLLM models</li>
-        </ul>
-      </div>
+      <div><h4>The problem</h4><p class="problem">New LLMs ship constantly and old ones get retired. Switching a production GenAI feature to a new model without proof risks quality drops and hallucinations for every customer using it.</p></div>
+      <div><h4>What I built</h4><ul>
+        <li>An offline evaluation loop that replays each feature's <b>real production prompts</b> on candidate models and grades them with <b>LLM-as-a-Judge</b></li>
+        <li>Ranks models with <b>95% confidence intervals</b>, not single scores</li>
+        <li><b>600-case golden datasets</b> (groundedness + relevance) proving RAG graders catch hallucinations</li>
+        <li>A <b>human-in-the-loop</b> model-watch loop: it recommends replacements for retiring models, and switches only after human approval</li>
+      </ul></div>
     </div>
-    <div class="flow">
-      <span class="node a">Agent</span><span class="arrow">→</span>
-      <span class="node">Tools SDK</span><span class="arrow">→</span>
-      <span class="node g">MCP Gateway (JSON-RPC 2.0)</span>
-      <span class="arrow">|</span>
-      <span class="node">SQS + Redis</span><span class="arrow">→</span>
-      <span class="node w">AWS Lambda + metrics</span>
-    </div>
-    <div class="tags"><span class="tag">MCP</span><span class="tag">Tool Calling</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Rerankers</span><span class="tag">LiteLLM</span><span class="tag">OpenRouter</span><span class="tag">AWS Lambda</span><span class="tag">SQS</span><span class="tag">Redis</span></div>
+    <div class="flow"><span class="node">Production prompt</span><span class="arrow">→</span><span class="node a">Candidate models</span><span class="arrow">→</span><span class="node g">LLM-as-a-Judge</span><span class="arrow">→</span><span class="node">95% CI ranking</span><span class="arrow">→</span><span class="node w">Human approval</span></div>
+    <div class="metric"><div><b>14</b><span>GenAI features covered</span></div><div><b>600</b><span>RAG evaluation cases</span></div><div><b>16</b><span>models certified for toxicity</span></div></div>
+    <div class="tags"><span class="tag">LLM-as-a-Judge</span><span class="tag">RAG Evaluation</span><span class="tag">Hallucination Detection</span><span class="tag">Statistics</span><span class="tag">Human-in-the-Loop</span><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span></div>
   </article>
 
-  <!-- Case 3 -->
-  <article class="case">
-    <div class="head">
-      <div><div class="role">Core contributor</div><h3>Model Hub – Multi-Cloud LLM Governance</h3></div>
-    </div>
+  <article class="case reveal">
+    <div class="head"><div><div class="num">03</div><h3>Model Hub – Multi-LLM Orchestration &amp; Governance</h3></div><span class="badge">Core contributor</span></div>
     <div class="grid">
-      <div>
-        <h4>The problem</h4>
-        <p class="problem">Each tenant needs the right model for each GenAI feature, across Azure OpenAI, AWS Bedrock and SageMaker. A wrong change, such as deleting a model that's still in use, breaks customer features.</p>
-      </div>
-      <div>
-        <h4>What I built</h4>
-        <ul>
-          <li><b>Feature Management APIs</b> (FastAPI, MongoDB) that route each tenant's GenAI feature to its model, with a guard that <b>blocks deleting or disabling a model still in use</b></li>
-          <li><b>Tenant cost calculation</b>: token-based pricing for LLM, embedding and reranker calls, incl. <b>prompt-cache pricing</b></li>
-          <li><b>Azure Key Vault</b> alongside AWS Secrets Manager, with rollback on failed saves and a verified AWS → Azure migration</li>
-          <li><b>SageMaker</b> and <b>Amazon Nova</b> providers, Redis caching and latency tracing</li>
-        </ul>
-      </div>
+      <div><h4>The problem</h4><p class="problem">Each tenant needs the right model for each GenAI feature across Azure OpenAI, AWS Bedrock and SageMaker. One wrong change, like deleting a model still in use, breaks customer features.</p></div>
+      <div><h4>What I built</h4><ul>
+        <li><b>FastAPI/MongoDB routing APIs</b> that send each GenAI feature to the right model, with a guard that <b>blocks removing a model still in use</b></li>
+        <li>New providers: <b>SageMaker, Amazon Nova, OpenRouter</b> and <b>LiteLLM</b> for self-hosted vLLM models</li>
+        <li><b>Token-based cost metering</b> adopted by the Chunk, Embeddings, Guardrails and knowledge-retriever services</li>
+        <li>End-to-end <b>latency tracing</b> and <b>Redis caching</b>; a dry-run admin tool for safe bulk onboarding</li>
+      </ul></div>
     </div>
-    <div class="flow">
-      <span class="node a">GenAI feature</span><span class="arrow">→</span>
-      <span class="node">Model Hub routing</span><span class="arrow">→</span>
-      <span class="node g">Azure OpenAI · Bedrock · SageMaker</span><span class="arrow">→</span>
-      <span class="node w">Cost metering</span>
-    </div>
-    <div class="metric">
-      <div><b>~100</b><span>tenants</span></div>
-      <div><b>479</b><span>models onboarded across 48 tenants</span></div>
-      <div><b>0</b><span>accidental deletions</span></div>
-    </div>
-    <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span><span class="tag">SageMaker</span><span class="tag">Azure Key Vault</span></div>
+    <div class="flow"><span class="node a">GenAI feature</span><span class="arrow">→</span><span class="node">Model Hub routing</span><span class="arrow">→</span><span class="node g">Azure OpenAI · Bedrock · SageMaker</span><span class="arrow">→</span><span class="node w">Cost metering</span></div>
+    <div class="metric"><div><b>~100</b><span>tenants</span></div><div><b>479</b><span>models onboarded across 48 tenants</span></div><div><b>0</b><span>accidental deletions</span></div></div>
+    <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">LiteLLM</span><span class="tag">vLLM</span><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span></div>
   </article>
 
-  <h2 style="margin-top:48px;font-size:22px">More work</h2>
-  <p class="sub">Smaller pieces that support the platform.</p>
+  <article class="case reveal">
+    <div class="head"><div><div class="num">04</div><h3>Enterprise Client Deployments – Jio &amp; AU Small Finance Bank</h3></div><span class="badge">Deployment</span></div>
+    <div class="grid">
+      <div><h4>The problem</h4><p class="problem">Large banks and telecoms don't let a SaaS platform run their data. The GenAI services have to run inside the client's own <b>restricted AWS environment</b>.</p></div>
+      <div><h4>What I did</h4><ul>
+        <li>Deployed <b>Model Hub</b> and <b>GenAI Tools</b> inside the clients' restricted AWS environments with <b>Docker, Kubernetes, Helm and Jenkins</b></li>
+        <li>Worked with client teams on requirements and demos</li>
+        <li>Resolved production incidents after go-live</li>
+      </ul></div>
+    </div>
+    <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Jenkins CI/CD</span><span class="tag">AWS</span><span class="tag">Client-facing</span></div>
+  </article>
+
+  <div class="reveal" style="margin-top:46px">
+    <h2 style="font-size:24px">More work</h2>
+    <p class="sub">Smaller pieces that keep the platform safe and efficient.</p>
+  </div>
   <div class="cards">
-    <div class="card"><h3>Credentials SDK</h3><p>Async Azure Key Vault client with a circuit breaker and timeouts on every vault and database call. Secrets are never stored in MongoDB or returned by any API.</p></div>
-    <div class="card"><h3>LLM cost &amp; guardrail metering</h3><p>Usage metering used by the Chunk, Embeddings, Guardrails and knowledge-retriever services, including PII-guardrail metering with quota checks.</p></div>
-    <div class="card"><h3>AgentOps proof of concept</h3><p>Built an AgentOps proof of concept as part of the Model Hub and GenAI Tools work recognised by the Zero Defect Award.</p></div>
+    <div class="card reveal"><div class="ic">🔐</div><h3>Credentials SDK</h3><p>Async Azure Key Vault client alongside AWS Secrets Manager, with a circuit breaker, timeouts and rollback. Secrets are never stored in the database or returned by any API.</p></div>
+    <div class="card reveal"><div class="ic">💸</div><h3>Cost &amp; guardrail metering</h3><p>Token-based usage metering for LLM, embedding and reranker calls, including prompt-cache pricing and PII-guardrail metering with quota checks.</p></div>
+    <div class="card reveal"><div class="ic">🛡️</div><h3>AgentOps proof of concept</h3><p>An AgentOps proof of concept, part of the Model Hub and GenAI Tools work recognised by the Zero Defect Award.</p></div>
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
-  <h2>Experience</h2>
+<section id="experience"><div class="wrap reveal">
+  <div class="kicker">Experience</div>
+  <h2>Where I've worked</h2>
   <p class="sub">&nbsp;</p>
-  <div class="job">
-    <div class="when">Oct 2024 – Present<br>Chennai, India</div>
-    <div>
+  <div class="timeline">
+    <div class="tl">
+      <div class="when">Oct 2024 – Present · Chennai, India</div>
       <h3>Generative AI Engineer</h3>
       <div class="co">Intellect Design Arena Ltd. (IntellectAI) · Purple Fabric</div>
       <ul>
-        <li>Core contributor to Model Hub, which governs every LLM, embedding model and reranker across Azure OpenAI, AWS Bedrock and SageMaker for ~100 tenants.</li>
-        <li>Build three Python SDKs used across the platform: Model Hub SDK, Credentials SDK and GenAI Tools SDK.</li>
-        <li>Own the Feature Certification SDK for LLM and RAG evaluation before model upgrades.</li>
-        <li>Deliver with Claude Code and the AIDLC framework, and fixed Veracode and SonarQube release blockers.</li>
+        <li>Core contributor to <b>Model Hub</b>, which governs every LLM, embedding model and reranker for ~100 tenants.</li>
+        <li>Co-authored the <b>GenAI Tools SDK</b>; built the <b>Credentials SDK</b>; own the <b>LLM evaluation</b> framework.</li>
+        <li>Deployed into <b>Jio</b> and <b>AU Small Finance Bank</b> restricted AWS environments.</li>
+        <li>Deliver with <b>Claude Code</b> and the AIDLC framework; cleared Veracode and SonarQube release blockers.</li>
       </ul>
     </div>
-  </div>
-  <div class="job" style="margin-top:28px">
-    <div class="when">2020 – 2024<br>Bangalore, India</div>
-    <div>
+    <div class="tl">
+      <div class="when">2020 – 2024 · Bengaluru, India</div>
       <h3>B.Tech, Artificial Intelligence Engineering</h3>
-      <div class="co">Amrita School of Engineering, Amrita Vishwa Vidyapeetham · GPA 7.73/10</div>
+      <div class="co">Amrita Vishwa Vidyapeetham · GPA 7.73/10</div>
     </div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <p class="sub">Grouped by how I use them in production.</p>
+  <div class="reveal">
+    <div class="kicker">Skills</div>
+    <h2>Toolbox</h2>
+    <p class="sub">Grouped by how I use them in production.</p>
+  </div>
   <div class="skills">
-    <div class="skill"><h3>GenAI &amp; LLMs</h3><div class="tags"><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span><span class="tag">Amazon Nova</span><span class="tag">SageMaker</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Rerankers</span><span class="tag">Prompt Engineering</span><span class="tag">Prompt Caching</span></div></div>
-    <div class="skill"><h3>Agentic AI</h3><div class="tags"><span class="tag">MCP (JSON-RPC 2.0)</span><span class="tag">Tool Calling</span><span class="tag">ReAct Agents</span><span class="tag">LangChain</span><span class="tag">LiteLLM</span><span class="tag">OpenRouter</span><span class="tag">vLLM</span></div></div>
-    <div class="skill"><h3>LLM Evaluation &amp; Ops</h3><div class="tags"><span class="tag">LLM-as-a-Judge</span><span class="tag">RAG Evaluation</span><span class="tag">Model Benchmarking</span><span class="tag">Token Cost Metering</span><span class="tag">Latency Tracing</span></div></div>
-    <div class="skill"><h3>Backend</h3><div class="tags"><span class="tag">Python (asyncio)</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">REST APIs</span><span class="tag">SDK Design</span><span class="tag">Circuit Breakers</span><span class="tag">SQL</span></div></div>
-    <div class="skill"><h3>Cloud &amp; Data</h3><div class="tags"><span class="tag">AWS Lambda</span><span class="tag">SQS</span><span class="tag">Secrets Manager</span><span class="tag">EC2</span><span class="tag">Azure Key Vault</span><span class="tag">MongoDB</span><span class="tag">Redis</span></div></div>
-    <div class="skill"><h3>DevOps &amp; Tools</h3><div class="tags"><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Jenkins</span><span class="tag">Git</span><span class="tag">SonarQube</span><span class="tag">Veracode</span><span class="tag">Claude Code</span></div></div>
+    <div class="skill reveal"><h3>🧠 GenAI &amp; RAG</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">Prompt Engineering</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Semantic Search</span><span class="tag">Rerankers</span><span class="tag">LangChain</span><span class="tag">LiteLLM</span></div></div>
+    <div class="skill reveal"><h3>🤖 Agentic AI</h3><div class="tags"><span class="tag">AI Agents</span><span class="tag">Tool Calling</span><span class="tag">MCP (JSON-RPC 2.0)</span><span class="tag">Async Execution</span><span class="tag">Multi-LLM Orchestration</span><span class="tag">Human-in-the-Loop</span></div></div>
+    <div class="skill reveal"><h3>📏 Evaluation &amp; Monitoring</h3><div class="tags"><span class="tag">LLM-as-a-Judge</span><span class="tag">Golden Datasets</span><span class="tag">Hallucination Detection</span><span class="tag">Latency Tracing</span><span class="tag">Cost Monitoring</span></div></div>
+    <div class="skill reveal"><h3>⚙️ Backend &amp; Serving</h3><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">asyncio</span><span class="tag">REST APIs</span><span class="tag">MongoDB</span><span class="tag">Redis</span></div></div>
+    <div class="skill reveal"><h3>☁️ Cloud &amp; AI Platforms</h3><div class="tags"><span class="tag">AWS Bedrock</span><span class="tag">SageMaker</span><span class="tag">Lambda</span><span class="tag">SQS</span><span class="tag">Secrets Manager</span><span class="tag">Azure OpenAI</span><span class="tag">Azure Key Vault</span></div></div>
+    <div class="skill reveal"><h3>🚀 MLOps &amp; DevOps</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Jenkins CI/CD</span><span class="tag">Git</span><span class="tag">Unit Testing</span><span class="tag">SonarQube</span><span class="tag">Veracode</span><span class="tag">Claude Code</span></div></div>
   </div>
 </div></section>
 
 <section id="recognition"><div class="wrap">
-  <h2>Recognition &amp; publications</h2>
-  <p class="sub">&nbsp;</p>
-  <div class="award">
+  <div class="reveal">
+    <div class="kicker">Recognition</div>
+    <h2>Awards &amp; publications</h2>
+    <p class="sub">&nbsp;</p>
+  </div>
+  <div class="award reveal">
     <div class="icon">🏆</div>
     <div>
-      <div class="meta">Intellect Design Arena · Q2 2025 · Received Nov 2025</div>
+      <div class="meta">Intellect Design Arena · Q2 2025</div>
       <h3>Zero Defect Award</h3>
-      <p>Recognised for improvements to Model Hub and GenAI Tools: an AgentOps proof of concept, tenant cost calculation, organising model metadata, automating the RAG flow, integrating the Credentials SDK into GenAI Tools, V2 APIs, and routing and queue-based execution in the Tools SDK. The award noted that this work improved system efficiency, reliability, governance and resource allocation.</p>
+      <p>Recognised for improvements to Model Hub and GenAI Tools: an AgentOps proof of concept, tenant cost calculation, an automated RAG flow, Credentials SDK integration, V2 APIs, and routing and queue-based execution in the Tools SDK.</p>
     </div>
   </div>
+  <div class="pubs">
+    <div class="pub reveal"><div class="meta">IEEE · ICITEICS 2024</div><h3><a href="https://doi.org/10.1109/ICITEICS61368.2024.10625333" target="_blank" rel="noopener">Visio-Voice: Transforming Images into Sound for the Visually Impaired</a></h3><p>Image captioning with Inception v3 + LSTM and text-to-speech, giving visually impaired users audio descriptions of images.</p></div>
+    <div class="pub reveal"><div class="meta">IEEE · ICCICA 2024</div><h3><a href="https://doi.org/10.1109/ICCICA60014.2024.10585179" target="_blank" rel="noopener">eKart: A Cloud-Based E-commerce Platform Deployed on AWS</a></h3><p>An online retail platform on AWS using EC2 for hosting, S3 for storage and IAM for access control.</p></div>
+    <div class="pub reveal"><div class="meta">Amazon Web Services · 2023</div><h3>AWS Academy Graduate</h3><p>Cloud foundations certification from AWS Academy.</p></div>
+  </div>
+</div></section>
 
-  <div style="margin-top:28px">
-    <div class="pub">
-      <h3><a href="https://doi.org/10.1109/ICITEICS61368.2024.10625333" target="_blank">Visio-Voice: Transforming Images into Sound for the Visually Impaired</a></h3>
-      <div class="meta">IEEE · ICITEICS 2024 · Co-author</div>
-      <p>Image captioning with Inception v3 and LSTM, combined with Google Text-to-Speech, to give visually impaired users audio descriptions of images.</p>
-    </div>
-    <div class="pub">
-      <h3><a href="https://doi.org/10.1109/ICCICA60014.2024.10585179" target="_blank">eKart: A Cloud-Based E-commerce Platform for Shopping Deployed on AWS</a></h3>
-      <div class="meta">IEEE · ICCICA 2024</div>
-      <p>An online retail platform on AWS, using EC2 for hosting, S3 for storage and IAM for access control.</p>
-    </div>
-    <div class="pub">
-      <h3>AWS Academy Graduate</h3>
-      <div class="meta">Amazon Web Services · Sep 2023</div>
+<section id="contact"><div class="wrap">
+  <div class="contact-box reveal">
+    <div class="kicker">Contact</div>
+    <h2>Let's build something reliable</h2>
+    <p>I'm open to AI/ML Engineer, Generative AI Engineer and GenAI Platform roles. Email or LinkedIn is the fastest way to reach me.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:balajireddykondareddy@gmail.com">✉ balajireddykondareddy@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/konda-reddy-balaji-reddy-b24835240" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Konda_Reddy_Balaji_Reddy_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
     </div>
   </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Let's talk</h2>
-  <p>I'm open to Generative AI Engineer, AI Engineer and GenAI Platform roles. The best way to reach me is email or LinkedIn.</p>
-  <div class="cta">
-    <a class="btn primary" href="mailto:balajireddykondareddy@gmail.com">balajireddykondareddy@gmail.com</a>
-    <a class="btn" href="https://linkedin.com/in/konda-reddy-balaji-reddy-b24835240" target="_blank">LinkedIn</a>
-    <a class="btn" href="Konda_Reddy_Balaji_Reddy_Resume.pdf" target="_blank">Résumé (PDF)</a>
-  </div>
-</div></section>
+<footer>© 2026 Konda Reddy Balaji Reddy · Built with HTML &amp; CSS</footer>
 
-<footer>© 2026 Konda Reddy Balaji Reddy</footer>
+<script>
+// theme toggle
+document.getElementById('toggle').addEventListener('click',function(){
+  var l=document.documentElement.classList.toggle('light');localStorage.setItem('theme',l?'light':'dark');
+});
+// scroll reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// count-up stats
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-count]').forEach(function(el){
+  if(reduce)return;var n=+el.dataset.count,p=el.dataset.prefix||'',start=null;
+  var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();
+    function step(t){if(!start)start=t;var k=Math.min((t-start)/1100,1);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);});o.observe(el);
+});
+// rotating "I build ..." text
+var words=['RAG pipelines','agentic AI with MCP tool calling','LLM evaluation with human-in-the-loop','multi-LLM platforms on Azure + AWS'];
+var el=document.getElementById('typed'),wi=0,ci=words[0].length,del=true;
+if(!reduce){setTimeout(function tick(){var w=words[wi];
+  if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length;}}
+  else{ci++;if(ci>=words[wi].length){del=true;el.textContent=words[wi].slice(0,ci)+'.';return setTimeout(tick,1900);}}
+  el.textContent=words[wi].slice(0,ci)||'​';setTimeout(tick,del?35:65);},2200);}
+</script>
 </body>
 </html>
